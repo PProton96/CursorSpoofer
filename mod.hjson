@@ -14,7 +14,7 @@ main: "pproton.CursorSpooferMod"
 description: "Hides your cursor from cheaters, now it will appear to always be on your unit, unless you try to shoot."
 
 #the mod version
-version: 1.0
+version: 1.1
 
 #the minimum game build required to run this mod
 minGameVersion: 154

@@ -4,11 +4,8 @@ import arc.Core;
 import arc.Events;
 import arc.func.Cons;
 import arc.net.Server;
-import arc.scene.ui.Button;
-import arc.scene.ui.CheckBox;
 import arc.scene.ui.layout.Cell;
 import arc.util.Log;
-import arc.util.Time;
 import mindustry.Vars;
 import mindustry.game.EventType.ClientLoadEvent;
 import mindustry.gen.ClientSnapshotCallPacket;
@@ -113,33 +110,30 @@ public class CursorSpooferMod extends Mod {
             delegate.connectClient(ip, port, success);
         }
 
+        private void modifyPacket(ClientSnapshotCallPacket packet) {
+            // I don't think my lazy buhh will ever do that :D.
+        }
+
         @Override
         public void sendClient(Object object, boolean reliable) {
             if(object instanceof ClientSnapshotCallPacket packet) {
-                float oldPointerX = packet.pointerX;
-                float oldPointerY = packet.pointerY;
+                if (!CursorSpooferMod.isEnabled()) return;
                 try {
-                    if (!CursorSpooferMod.isEnabled()) return;
-                    // Force reported cursor to unit position for this snapshot only.
-                    packet.pointerX = packet.x;
-                    packet.pointerY = packet.y;
-                    if (Vars.player.unit() == null) return;
-                    if (Core.settings.getBool("spoofer-disable-shooting")) {
-                        delegate.sendClient(packet, reliable);
+                    if(Vars.player.unit() == null || Vars.player.unit().dead()) return;
+                    // Stop modifying packets when player unit is null or dead.
+                    // Added to prevent weird behavior when player unit is null. Reported by Berserker.
+                    if (Core.settings.getBool("spoofer-disable-shooting")){
+                        packet.pointerX = packet.x;
+                        packet.pointerY = packet.y;
                         return;
                     }
-                    if (!Vars.player.shooting()) delegate.sendClient(packet, reliable);
+                    if(Vars.player.shooting()) return;
+                    packet.pointerX = packet.x;
+                    packet.pointerY = packet.y;
                 } catch (Exception e) {
                     Log.err("[CursorSpoofer] Failed to send client snapshot.", e);
                 } finally {
-                    packet.pointerX = oldPointerX;
-                    packet.pointerY = oldPointerY;
-                    if (!CursorSpooferMod.isEnabled()) {
-                        delegate.sendClient(packet, reliable);
-                        return;
-                    }
-                    if (Vars.player.shooting() &&
-                        !Core.settings.getBool("spoofer-disable-shooting")) delegate.sendClient(packet, reliable);
+                    delegate.sendClient(packet, reliable);
                 }
                 return;
             }
