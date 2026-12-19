@@ -1,6 +1,6 @@
 apply plugin: "java"
 
-version = '1.0'
+version = '1.2.0'
 
 sourceSets.main.java.srcDirs = ["src"]
 
@@ -107,4 +107,15 @@ tasks.register('deploy', Jar){
             delete "build/libs/${project.name}Android.jar"
         }
     }
+}
+
+// Exercise the disabled setting against an in-memory provider without joining a server.
+sourceSets.test.java.srcDirs = ['tests']
+dependencies {
+    testImplementation "Anuken:Mindustry:$mindustryVersion"
+}
+tasks.register('checkDisabled', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'DisabledCheck'
 }

@@ -116,8 +116,7 @@ public class CursorSpooferMod extends Mod {
 
         @Override
         public void sendClient(Object object, boolean reliable) {
-            if(object instanceof ClientSnapshotCallPacket packet) {
-                if (!CursorSpooferMod.isEnabled()) return;
+            if(object instanceof ClientSnapshotCallPacket packet && CursorSpooferMod.isEnabled()) {
                 try {
                     if(Vars.player.unit() == null || Vars.player.unit().dead()) return;
                     // Stop modifying packets when player unit is null or dead.
