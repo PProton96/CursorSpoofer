@@ -41,7 +41,7 @@ public class CursorSpooferMod extends Mod {
     }
 
     private void initializeUI() {
-        Vars.ui.settings.addCategory("Cursor Spoofer", Icon.eye, this::initCategoryUI);
+        ModSettings.register("Cursor Spoofer", Icon.eye, this::initCategoryUI);
     }
     private void initCategoryUI(SettingsTable table) {
         table.check("Enable Spoofer",

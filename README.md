@@ -11,3 +11,7 @@ In a competitive PvP match between Pineapple69 and Mango67, Mango67 uses extende
 Ultimately, this mod is designed for fair players in the PvP community who want a level playing field without resorting to cheats themselves, even when facing an opponent who does.
 
 P.S. While I am aware that "Scheme Size" can also hide the cursor, not everyone wants to install this large suite of features. This mod is dedicated specifically to cursor spoofing.
+
+## Settings
+
+Open **Settings → PProton Mods → Cursor Spoofer** to configure the mod. The category is shared with ActionPanel and PvP Helper when installed. Cursor Spoofer also works independently.
